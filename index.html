@@ -503,5 +503,9 @@ function goBack() { if (stage > 0) { stage--; render(); } }
 render();
 </script>
 <p style="text-align:center;font-family:'DM Sans',Arial,sans-serif;font-size:12px;margin:24px 0;opacity:.7"><a href="privacy.html" style="color:inherit">Privacy notice</a></p>
+<script>
+/* Lead tracking: tells Google Analytics when someone finishes the scorecard and when they send their contact info */
+(function(){if(typeof gtag!=='function')return;var r=window.renderResult;if(typeof r==='function'){var done=false;window.renderResult=function(){if(!done){done=true;gtag('event','quiz_complete',{quiz_name:'should_i_sell'});}return r.apply(this,arguments);};}var f=window.fetch;if(f){window.fetch=function(u){try{if(String(u&&u.url||u).indexOf('script.google.com')>-1){gtag('event','generate_lead',{form_name:'should_i_sell_scorecard'});}}catch(e){}return f.apply(this,arguments);};}})();
+</script>
 </body>
 </html>
