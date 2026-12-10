@@ -74,6 +74,7 @@ a:hover { color: var(--teal-deep); }
 
 /* Header: Katina and Epique Realty at equal size and weight */
 .site-header {
+  position: sticky; top: 0; z-index: 20;
   background: var(--teal);
   color: #fff;
   padding: .875rem 1.25rem;
@@ -640,7 +641,8 @@ legend { padding: 0; margin: 0 0 .5rem; width: 100%; }
   .view-stage.has-photo { min-height: calc(100vh - 3.5rem); padding: 2.5rem 0 3rem; }
   .q-photo { position: fixed; inset: 0; height: auto; z-index: 0; }
   .view-stage.has-photo .wrap { z-index: 1; }
-  .site-header, .site-footer { position: relative; z-index: 2; }
+  .site-header { position: sticky; top: 0; z-index: 20; }
+  .site-footer { position: relative; z-index: 2; }
   .site-footer { background: var(--paper); }
   .q-photo::after { background: linear-gradient(90deg, rgba(18,52,50,.55) 0%, rgba(18,52,50,.15) 45%, rgba(18,52,50,0) 70%); }
   .card-right .q-photo::after { background: linear-gradient(270deg, rgba(18,52,50,.55) 0%, rgba(18,52,50,.15) 45%, rgba(18,52,50,0) 70%); }
