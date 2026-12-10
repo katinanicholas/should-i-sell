@@ -98,14 +98,15 @@ a:hover { color: var(--teal-deep); }
 .hub-link {
   margin-left: auto;
   display: inline-flex; align-items: center; gap: .375rem;
-  color: #fff; text-decoration: none;
+  background: var(--brass); color: var(--teal); text-decoration: none;
   font-family: var(--sans); font-weight: 600; font-size: .9375rem;
   padding: .375rem .875rem;
   border: 1px solid var(--brass); border-radius: 999px;
-  transition: background .2s ease, color .2s ease;
+  transition: filter .2s ease;
 }
 .hub-link[hidden] { display: none; }
-.hub-link:hover, .hub-link:focus-visible { background: var(--brass); color: var(--teal); }
+.hub-link:hover, .hub-link:focus-visible { filter: brightness(1.08); }
+.hub-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .hub-link, .brand-name { white-space: nowrap; }
 @media (max-width: 480px) {
   .brand { gap: .5rem; flex-wrap: wrap; row-gap: .5rem; }
