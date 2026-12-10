@@ -1,73 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Should I Sell? Decision Scorecard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --teal: #1A4744;
-    --gold: #C4964A;
-    --gold-dark: #A87B33;
-    --sand: #F3EDE2;
-    --paper: #FBF7F0;
-    --tan: #E7DCC8;
-    --line: #DCCFB8;
-    --ink: #1C2826;
-    --muted: #3E4B49;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--sand); font-family: 'DM Sans', sans-serif; color: var(--ink); }
-  body { min-height: 100vh; display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom, 0px); }
-  .top { background: var(--teal); color: var(--sand); padding: calc(18px + env(safe-area-inset-top, 0px)) 28px 0; }
-  .brand-row { max-width: 760px; margin: 0 auto; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 700; }
-  .brand-row .name { color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  .brand-row #stepLabel { flex-shrink: 0; opacity: .85; }
-  .progress-wrap { max-width: 760px; margin: 16px auto 0; height: 6px; background: rgba(243,237,226,.2); border-radius: 999px 999px 0 0; overflow: hidden; }
-  .progress-bar { height: 100%; background: var(--gold); width: 0%; transition: width .35s ease; }
-  .stage { flex: 1; padding: 40px 20px 48px; }
-  .card { max-width: 760px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 28px; padding: 44px 48px; animation: rise .45s ease both; }
-  @media (max-width: 560px) { .card { padding: 30px 22px; border-radius: 22px; } .stage { padding: 24px 14px 36px; } .top { padding-left: 18px; padding-right: 18px; } }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .kicker { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 12px; }
-  h1 { font-family: 'Playfair Display', serif; font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: 1.08; color: var(--teal); margin: 0 0 14px; }
-  h1 em { font-style: italic; font-weight: 500; color: var(--gold); }
-  .sub { color: var(--muted); font-size: 17px; line-height: 1.6; margin: 0 0 26px; }
-  .points { list-style: none; margin: 0 0 30px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-  .points li { background: var(--tan); border-radius: 18px; padding: 18px 18px; font-size: 15px; line-height: 1.5; }
-  .points b { display: block; font-family: 'Playfair Display', serif; font-size: 20px; color: var(--teal); margin-bottom: 4px; }
-  .options { display: flex; flex-direction: column; gap: 12px; }
-  .opt { border: 2px solid var(--line); background: #fff; border-radius: 18px; padding: 16px 18px; font-size: 16px; line-height: 1.45; font-family: 'DM Sans', sans-serif; color: var(--ink); cursor: pointer; text-align: left; display: flex; align-items: center; gap: 14px; transition: border-color .15s, background .15s, transform .1s; }
-  .opt:hover { border-color: var(--gold); }
-  .opt:active { transform: scale(.99); }
-  .opt .letter { width: 32px; height: 32px; border-radius: 999px; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--teal); flex-shrink: 0; }
-  .opt.selected { border-color: var(--teal); background: #EEF2EF; }
-  .opt.selected .letter { background: var(--teal); border-color: var(--teal); color: var(--sand); }
-  .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 28px; }
-  .btn { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; padding: 16px 28px; border-radius: 999px; border: none; cursor: pointer; transition: opacity .15s, transform .1s; }
-  .btn:active { transform: scale(.97); }
-  .btn-primary { background: var(--teal); color: var(--sand); }
-  .btn-primary:disabled { opacity: .35; cursor: not-allowed; }
-  .btn-ghost { background: transparent; color: var(--teal); padding: 16px 8px; }
-  input[type=text], input[type=email] { width: 100%; font-family: 'DM Sans', sans-serif; font-size: 17px; padding: 15px 16px; border: 2px solid var(--line); border-radius: 16px; margin-bottom: 12px; background: #fff; color: var(--ink); }
-  input:focus { outline: none; border-color: var(--teal); }
-  .consent { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 4px 0 0; }
-  .result-badge { display: inline-block; padding: 10px 22px; border-radius: 999px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 22px; margin-bottom: 18px; }
-  .result-ready { background: var(--teal); color: var(--sand); }
-  .result-more { background: var(--gold); color: var(--ink); }
-  .result-stay { background: var(--tan); color: var(--teal); }
-  .next { margin-top: 8px; background: var(--teal); color: var(--sand); border-radius: 22px; padding: 26px 26px; }
-  .next p { margin: 0 0 16px; font-size: 16px; line-height: 1.6; }
-  .cta-btn { display: inline-block; background: var(--gold); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; padding: 16px 26px; border-radius: 999px; }
-  .links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px 22px; }
-  .links a, .links button { font-size: 14px; font-weight: 700; color: var(--teal); text-decoration: underline; background: none; border: none; padding: 0; cursor: pointer; font-family: inherit; }
-  footer { background: var(--teal); color: var(--sand); text-align: center; padding: 24px 20px; font-size: 13px; line-height: 1.7; }
-  footer .tag { color: var(--gold); letter-spacing: 2px; text-transform: uppercase; font-size: 12px; font-weight: 700; }
-  footer a { color: inherit; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Should I Sell? Decision Scorecard | Katina Bodden, Epique Realty</title>
+  <meta name="description" content="Nine questions. About two minutes. See where you stand on selling your home on the Mississippi Gulf Coast, and get personalized next steps.">
+  <meta name="theme-color" content="#1A4744">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z73D7DDWXG"></script>
 <script>
@@ -95,221 +37,234 @@ src="https://www.facebook.com/tr?id=1500414215291387&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="top">
-  <div class="brand-row">
-    <span class="name">Should I Sell? Decision Scorecard</span>
-    <span id="stepLabel">Intro</span>
-  </div>
-  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-</header>
+  <header class="site-header">
+    <div class="brand" aria-label="Katina Bodden, Epique Realty">
+      <span class="brand-name" data-config="AGENT_DISPLAY_NAME">Katina Bodden</span>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-name" data-config="BROKERAGE_NAME">Epique Realty</span>
+    </div>
+  </header>
 
-<main class="stage"><div class="card" id="card"></div></main>
+  <div id="test-banner" class="test-banner" role="status" hidden></div>
 
-<footer>
-  <div class="tag">Keys. Clarity. Katina. &nbsp;&bull;&nbsp; Clarity Before Commitment.</div>
-  <div>Katina Bodden, REALTOR&reg; &nbsp;|&nbsp; Epique Realty</div>
-  <div>Epique Realty &middot; Brokerage 888.893.3537 &middot; 520 Pass Rd Ste L, Gulfport, MS 39507</div>
-  <div>Mississippi Real Estate License S-58840 &middot; Equal Housing Opportunity &middot; <a href="privacy.html">Privacy notice</a></div>
-</footer>
+  <main id="main" tabindex="-1">
 
+    <!-- Intro -->
+    <section id="view-intro" class="view view-intro" aria-labelledby="intro-title">
+      <div class="intro-band">
+        <div class="intro-glow" aria-hidden="true"></div>
+        <div class="wrap">
+          <div id="intro-art" class="intro-art" aria-hidden="true"></div>
+          <h1 id="intro-title" class="intro-title">Should I Sell?</h1>
+          <p class="intro-sub">The Decision Scorecard</p>
+        </div>
+      </div>
+      <div class="wrap intro-body">
+        <p class="lede">Thinking about selling your home? Let us see where you stand.</p>
+        <p>Every sale starts with a clear picture. Answer nine quick questions about where you are right now, and you will receive a personalized report that includes:</p>
+        <ul class="intro-list">
+          <li><strong>Your result,</strong> so you know where you stand: Ready to Explore Selling, Need More Information, or Staying Put May Make Sense Right Now.</li>
+          <li><strong>Recommended next steps</strong> based on your answers.</li>
+          <li><strong>Helpful guidance</strong> on the concern that matters most to you.</li>
+        </ul>
+        <p class="intro-facts">It takes about two minutes, and you will not be asked for a phone number or your address.</p>
+        <button type="button" id="start-btn" class="btn btn-primary">Start the scorecard</button>
+        <p class="fine">Educational only. This is not an appraisal or a comparative market analysis, and it does not determine what your home will sell for.</p>
+      </div>
+    </section>
+
+    <!-- Questions -->
+    <section id="view-question" class="view view-stage has-photo" hidden>
+      <div id="q-photo" class="q-photo" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="progress-row">
+          <p id="progress-text" class="progress-text">Question 1 of 9</p>
+          <div id="progress" class="progress" role="progressbar" aria-label="Scorecard progress"
+               aria-valuemin="1" aria-valuemax="9" aria-valuenow="1" aria-valuetext="Question 1 of 9">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="q-card" class="q-card">
+          <div class="q-body">
+          <div class="q-head">
+            <div id="question-art" class="q-art" aria-hidden="true"></div>
+            <p id="question-eyebrow" class="q-eyebrow"></p>
+          </div>
+          <form id="question-form" novalidate>
+            <fieldset id="question-fieldset" aria-describedby="question-hint question-error">
+              <legend>
+                <h2 id="question-title" class="question-title" tabindex="-1"></h2>
+              </legend>
+              <p id="question-hint" class="hint"></p>
+              <div id="options" class="options"></div>
+              <p id="question-error" class="field-error" role="alert"></p>
+            </fieldset>
+            <div class="nav-row">
+              <button type="button" id="back-btn" class="btn btn-quiet">Back</button>
+              <button type="submit" id="next-btn" class="btn btn-primary">Next</button>
+            </div>
+            <p class="key-hint" aria-hidden="true">Tip: press the letter of your answer.</p>
+          </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Report gate: name + email -->
+    <section id="view-gate" class="view view-stage" hidden aria-labelledby="gate-title">
+      <div class="wrap">
+        <div class="q-card">
+        <div id="gate-art" class="badge-art" aria-hidden="true"></div>
+        <h2 id="gate-title" class="gate-title" tabindex="-1">Your Should I Sell? report is ready.</h2>
+        <p class="lede-small">Enter your first name and email to get your report. It includes your result, what it means and recommended next steps based on your answers.</p>
+
+        <div id="form-summary" class="form-summary" role="alert" tabindex="-1" hidden></div>
+
+        <form id="lead-form" novalidate>
+          <div class="field">
+            <label for="first-name">First name</label>
+            <input id="first-name" name="firstName" type="text" autocomplete="given-name" maxlength="50" required
+                   aria-describedby="first-name-error">
+            <p id="first-name-error" class="field-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254"
+                   autocapitalize="off" spellcheck="false" required aria-describedby="email-error">
+            <p id="email-error" class="field-error"></p>
+          </div>
+
+          <!-- Spam trap. Humans never see or fill this. -->
+          <div class="hp" aria-hidden="true">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="consent">
+            <input id="consent" name="marketingConsent" type="checkbox">
+            <label for="consent">Optional: Send me occasional home selling tips and a follow-up from Katina Bodden. I can unsubscribe anytime.</label>
+          </div>
+          <p class="fine">Your report is sent whether or not you check this box.</p>
+
+          <div id="turnstile" class="turnstile" hidden></div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-block">Email my report</button>
+
+          <p class="fine privacy-note">
+            Your name and email are used to send your report and to let Katina know you completed the scorecard.
+            Read the <a id="privacy-link" href="privacy.html">privacy notice</a>.
+          </p>
+          <button type="button" id="edit-answers-btn" class="btn-link">Change my answers</button>
+        </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sending -->
+    <section id="view-sending" class="view" hidden aria-live="polite">
+      <div class="wrap sending">
+        <div class="spinner" aria-hidden="true"></div>
+        <h2 class="gate-title" tabindex="-1" id="sending-title">Sending your report</h2>
+        <p>This can take up to 20 seconds. Keep this page open.</p>
+      </div>
+    </section>
+
+    <!-- Error -->
+    <section id="view-error" class="view" hidden>
+      <div class="wrap">
+        <h2 id="error-title" class="gate-title" tabindex="-1">Your report was not sent</h2>
+        <p id="error-message"></p>
+        <div class="stack">
+          <button type="button" id="retry-btn" class="btn btn-primary btn-block">Try again</button>
+          <a id="schedule-instead" class="btn btn-quiet btn-block" target="_blank" rel="noopener" hidden>Schedule My Strategy Session</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Done: confirmation only. Results are delivered by email, never shown here. -->
+    <section id="view-done" class="view" hidden aria-labelledby="done-title">
+      <div class="wrap">
+        <div id="done-art" class="badge-art" aria-hidden="true"></div>
+        <h2 id="done-title" class="gate-title" tabindex="-1">Your Should I Sell? report is on its way<span id="done-name"></span>.</h2>
+        <p class="lede-small">Check your inbox for your results and recommended next steps. Adding realbodden@gmail.com to your contacts keeps my emails in your inbox, right where you can find them.</p>
+        <p class="fine">If it does not arrive in a few minutes, check your spam or promotions folder.</p>
+        <p class="fine"><a href="https://pulse.mshomekeys.com/woodglen" target="_blank" rel="noopener">See a Market Pulse example</a></p>
+        <button type="button" id="done-edit-btn" class="btn-link">Change my answers</button>
+      </div>
+      <div class="cta-band">
+        <div class="wrap">
+          <p id="done-cta-support" class="cta-support"></p>
+          <div id="done-cta-slot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results (test mode only) -->
+    <section id="view-result" class="view" hidden aria-labelledby="result-name">
+      <div class="wrap">
+        <div id="delivery-status" class="delivery" role="status" tabindex="-1"></div>
+
+        <p class="result-label">Your result</p>
+        <h2 id="result-name" class="result-name"></h2>
+        <p id="result-explanation" class="result-explanation"></p>
+
+        <div id="result-notes"></div>
+
+        <h3 class="section-head">Your recommended next steps</h3>
+        <ol id="result-steps" class="steps"></ol>
+
+        <div class="pair">
+          <div>
+            <h3 class="section-head">Your top concern</h3>
+            <p id="concern-answer" class="quote-answer"></p>
+            <p id="concern-guidance"></p>
+          </div>
+          <div>
+            <h3 class="section-head">What will help most</h3>
+            <p id="help-answer" class="quote-answer"></p>
+            <p id="help-guidance"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-band">
+        <div class="wrap">
+          <p id="cta-support" class="cta-support"></p>
+          <div id="cta-slot"></div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <p id="result-disclaimer" class="fine disclaimer"></p>
+        <button type="button" id="restart-btn" class="btn-link">Start over</button>
+      </div>
+    </section>
+
+    <div id="sr-status" class="sr-only" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-brand">
+        <span><span data-config="AGENT_DISPLAY_NAME">Katina Bodden</span>, <span data-config="AGENT_TITLE">REALTOR®</span></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span data-config="BROKERAGE_NAME">Epique Realty</span>
+      </p>
+      <p id="footer-disclosure"></p>
+      <p>Equal Housing Opportunity. <a href="privacy.html" id="footer-privacy">Privacy notice</a></p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/assessment.js"></script>
+  <script src="js/app.js"></script>
 <script>
-const QUESTIONS = [
-  { key: "reason", kicker: "Reason for Moving", q: "What is making you think about selling right now?", opts: [
-    { t: "I have a clear reason, such as a new job, a family change or a financial change.", v: 3 },
-    { t: "Something has shifted, but I am not sure why yet.", v: 2 },
-    { t: "I am just curious, and I do not have a real reason yet.", v: 1 } ] },
-  { key: "timing", kicker: "Timing", q: "If you decided to sell, how soon would you want to move?", opts: [
-    { t: "Within the next three months", v: 3 },
-    { t: "Sometime in the next six to twelve months", v: 2 },
-    { t: "I do not have a timeline, and I am just exploring.", v: 1 } ] },
-  { key: "financial", kicker: "Financial Readiness", q: "How prepared do you feel for the money you will need when you move?", opts: [
-    { t: "I am fully prepared, and I know my numbers.", v: 3 },
-    { t: "I am mostly prepared, with a few gaps.", v: 2 },
-    { t: "I am not prepared yet.", v: 1 } ] },
-  { key: "proceeds", kicker: "Estimated Net Proceeds", q: "Do you know how much you would walk away with after the sale, not just what your home is worth?", opts: [
-    { t: "Yes, I have a solid estimate.", v: 3 },
-    { t: "I have a rough idea.", v: 2 },
-    { t: "No, I do not know yet.", v: 1 } ] },
-  { key: "nexthome", kicker: "Next-Home Plan", q: "Do you know where you would live next?", opts: [
-    { t: "Yes, I have it mapped out.", v: 3 },
-    { t: "I have some ideas, but nothing is final.", v: 2 },
-    { t: "No, I do not know yet.", v: 1 } ] },
-  { key: "market", kicker: "Market Considerations", q: "How well do you know how homes are selling in your neighborhood right now?", opts: [
-    { t: "I am well informed.", v: 3 },
-    { t: "I have a general idea.", v: 2 },
-    { t: "I do not really know.", v: 1 } ] },
-  { key: "concerns", kicker: "Unresolved Concerns", q: "Do you have questions that are still holding you back?", opts: [
-    { t: "No, my major questions are answered.", v: 3 },
-    { t: "I have a couple of questions I would like answered.", v: 2 },
-    { t: "I have quite a few questions that are still unanswered.", v: 1 } ] },
-];
-
-const STRATEGY_URL = "https://calendly.com/katinabodden/seller-s-strategy-session";
-const PULSE_URL = "https://katina-market-pulse.pages.dev/woodglen";
-
-let stage = 0; // 0 = intro, 1..7 = questions, 8 = contact, 9 = result
-let answers = {};
-let contact = { name: "", email: "" };
-
-const card = document.getElementById("card");
-const bar = document.getElementById("progressBar");
-const stepLabel = document.getElementById("stepLabel");
-
-function setProgress(pct, label) { bar.style.width = pct + "%"; stepLabel.textContent = label; }
-
-function render() {
-  if (stage === 0) return renderIntro();
-  if (stage >= 1 && stage <= QUESTIONS.length) return renderQuestion(stage - 1);
-  if (stage === QUESTIONS.length + 1) return renderContact();
-  return renderResult();
-}
-
-function renderIntro() {
-  setProgress(0, "Intro");
-  card.innerHTML = `
-    <div class="kicker">Seven questions &bull; About two minutes</div>
-    <h1>should I sell <em>my house?</em></h1>
-    <p class="sub">Answer each question honestly, because there is no score to chase. Your answers show where you stand today, so any conversation about listing starts with a clear picture.</p>
-    <ul class="points">
-      <li><b>Where you stand</b>You see whether you are ready, need more information or may be better off staying put for now.</li>
-      <li><b>What comes next</b>Each result points you to one clear next step.</li>
-      <li><b>Yours to keep</b>You can save a copy of your answers when you finish.</li>
-    </ul>
-    <div class="nav-row" style="justify-content:flex-start;">
-      <button class="btn btn-primary" onclick="goNext()">Start the scorecard \u2192</button>
-    </div>
-  `;
-}
-
-function renderQuestion(i) {
-  const q = QUESTIONS[i];
-  setProgress(((i + 1) / (QUESTIONS.length + 1)) * 100, `Question ${i + 1} of ${QUESTIONS.length}`);
-  const selected = answers[q.key];
-  card.innerHTML = `
-    <div class="kicker">${q.kicker}</div>
-    <h1>${q.q}</h1>
-    <div class="options" id="opts">
-      ${q.opts.map((o, idx) => `
-        <button class="opt ${selected === o.v ? 'selected' : ''}" data-v="${o.v}" onclick="selectOpt('${q.key}', ${o.v}, this)">
-          <span class="letter">${String.fromCharCode(65+idx)}</span>
-          <span>${o.t}</span>
-        </button>`).join("")}
-    </div>
-    <div class="nav-row">
-      <button class="btn btn-ghost" onclick="goBack()">\u2190 Back</button>
-      <button class="btn btn-primary" id="nextBtn" ${selected === undefined ? "disabled" : ""} onclick="goNext()">Next \u2192</button>
-    </div>
-  `;
-}
-
-function selectOpt(key, val, el) {
-  answers[key] = val;
-  document.querySelectorAll('#opts .opt').forEach(o => o.classList.remove('selected'));
-  el.classList.add('selected');
-  document.getElementById('nextBtn').disabled = false;
-}
-
-function renderContact() {
-  setProgress(100, "Last step");
-  card.innerHTML = `
-    <div class="kicker">Last step</div>
-    <h1>where should we send <em>your results?</em></h1>
-    <p class="sub">You get a copy to keep, and Katina can follow up with what your answers show instead of a sales pitch.</p>
-    <input type="text" id="nameInput" placeholder="First name" value="${contact.name}">
-    <input type="email" id="emailInput" placeholder="Email address" value="${contact.email}">
-    <p class="consent">By sending your results, you agree that Katina Bodden may contact you by email about them.</p>
-    <div class="nav-row">
-      <button class="btn btn-ghost" onclick="goBack()">\u2190 Back</button>
-      <button class="btn btn-primary" onclick="submitContact()">See my results \u2192</button>
-    </div>
-  `;
-}
-
-const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbw8TEddgJNCGPCNUKIhlHZIJ55l6z49kFMe4QF_vZ70j_BeWnaLnf51bRVorAdhjMsw/exec";
-const SHEET_TOKEN = "kn_2026-scorecard"; // must match the SECRET value in your Apps Script
-
-async function submitContact() {
-  const name = document.getElementById("nameInput").value.trim();
-  const email = document.getElementById("emailInput").value.trim();
-  if (!email) { document.getElementById("emailInput").style.borderColor = "#c0392b"; return; }
-  contact = { name, email };
-
-  const btn = document.querySelector('.btn-primary');
-  if (btn) { btn.disabled = true; btn.textContent = "Sending\u2026"; }
-
-  const r = scoreResult();
-  const total = Object.values(answers).reduce((a,b) => a+b, 0);
-  const payload = { token: SHEET_TOKEN, name, email, result: r.label, score: `${total}/21` };
-  QUESTIONS.forEach(q => { payload[q.kicker] = q.opts.find(o => o.v === answers[q.key])?.t || ""; });
-
-  try {
-    // Apps Script web apps do not support CORS reads from the browser, so this is fire-and-forget.
-    await fetch(SHEET_ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
-  } catch (e) { console.error("Submission failed:", e); }
-
-  stage++;
-  render();
-}
-
-function scoreResult() {
-  const total = Object.values(answers).reduce((a,b) => a+b, 0);
-  if (total >= 17) return { key: "ready", cls: "result-ready", label: "Ready to Explore Selling",
-    msg: "Your reason is clear, and your numbers are close to complete. The questions that remain are about your specific home, and a strategy call is the right place to answer them." };
-  if (total >= 12) return { key: "more", cls: "result-more", label: "Need More Information",
-    msg: "Selling may be the right direction, but a few of your numbers are still estimates, such as your proceeds, the cost of your next home or your timing. It makes sense to firm those up before you decide anything." };
-  return { key: "stay", cls: "result-stay", label: "Staying Put May Make Sense Right Now",
-    msg: "Nothing here says you should never sell. It says today may not be the right time, or that another option deserves a closer look first." };
-}
-
-function renderResult() {
-  bar.style.width = "100%";
-  stepLabel.textContent = "Your results";
-  const r = scoreResult();
-  const total = Object.values(answers).reduce((a,b) => a+b, 0);
-  card.innerHTML = `
-    <div class="kicker">Hi ${contact.name || "there"}, here is where you stand</div>
-    <div class="result-badge ${r.cls}">${r.label}</div>
-    <p class="sub">${r.msg}</p>
-    <div class="next">
-      <p>Every home and every situation is different. A strategy call gives us time to look at your answers together and build a plan that fits you, so you have clarity before you commit to anything.</p>
-      <a class="cta-btn" href="${STRATEGY_URL}" target="_blank" rel="noopener">Schedule My Strategy Session \u2192</a>
-    </div>
-    <div class="links">
-      <a href="${PULSE_URL}" target="_blank" rel="noopener">See a Market Pulse example</a>
-      <button onclick="downloadResults('${r.label}', ${total})">Save these results</button>
-    </div>
-  `;
-}
-
-async function downloadResults(label, total) {
-  const lines = [
-    "Should I Sell? Decision Scorecard Results",
-    `Name: ${contact.name || "Not given"}`,
-    `Email: ${contact.email}`,
-    "",
-    `Result: ${label} (score ${total}/21)`,
-    "",
-    "Your answers:",
-    ...QUESTIONS.map(q => `\u2022 ${q.kicker}: ${q.opts.find(o => o.v === answers[q.key])?.t || "Not answered"}`),
-    "",
-    "Keys. Clarity. Katina. Clarity Before Commitment.",
-    "Katina Bodden, REALTOR\u00AE | Epique Realty",
-  ].join("\n");
-  const blob = new Blob([lines], {type: "text/plain"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = "should-i-sell-results.txt"; a.click();
-}
-
-function goNext() { stage++; render(); }
-function goBack() { if (stage > 0) { stage--; render(); } }
-
-render();
-</script>
-<script>
-/* Lead tracking: tells Google Analytics when someone finishes the scorecard and when they send their contact info */
-(function(){if(typeof gtag!=='function')return;var r=window.renderResult;if(typeof r==='function'){var done=false;window.renderResult=function(){if(!done){done=true;gtag('event','quiz_complete',{quiz_name:'should_i_sell'});}return r.apply(this,arguments);};}var f=window.fetch;if(f){window.fetch=function(u){try{if(String(u&&u.url||u).indexOf('script.google.com')>-1){gtag('event','generate_lead',{form_name:'should_i_sell_scorecard'});}}catch(e){}return f.apply(this,arguments);};}})();
-</script>
-</body>
+  /* Lead tracking: tells Google Analytics and the Meta Pixel when someone finishes the questions and when they send their contact info */
+  (function(){if(!window.MutationObserver)return;function watch(id,ev,params,fb){var el=document.getElementById(id);if(!el)return;var sent=false;new MutationObserver(function(){if(!sent&&!el.hidden){sent=true;if(typeof gtag==='function'){gtag('event',ev,params);}if(typeof fbq==='function'){fb();}}}).observe(el,{attributes:true,attributeFilter:['hidden']});}watch('view-gate','quiz_complete',{quiz_name:'should_i_sell'},function(){fbq('trackCustom','QuizComplete',{quiz_name:'should_i_sell'});});watch('view-done','generate_lead',{form_name:'should_i_sell_scorecard'},function(){fbq('track','Lead',{content_name:'should_i_sell_scorecard'});});})();
+  </script>
+  </body>
 </html>
