@@ -163,7 +163,7 @@
   // Where each photo's subject sits, so cropping keeps people in frame on phones and computers.
   // On wide screens the card sits on the side that keeps each photo's people in view.
   var PHOTO_CARD_RIGHT = ['q7', 'q9'];
-  var PHOTO_FOCUS = { q1: '58% 35%', q2: '55% 55%', q3: '55% 30%', q4: '50% 55%', q5: '50% 60%', q6: '50% 55%', q7: '40% 35%', q8: '50% 55%', q9: '50% 40%' };
+  var PHOTO_FOCUS = { q1: '58% 35%', q2: '55% 55%', q3: '55% 30%', q4: '65% 22%', q5: '50% 60%', q6: '50% 55%', q7: '40% 35%', q8: '50% 55%', q9: '50% 40%' };
 
   function setArt(el, key) {
     if (!el || !ART[key]) return;
