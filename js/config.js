@@ -22,6 +22,10 @@ window.APP_CONFIG = {
 
   PRIVACY_URL: 'privacy.html',
 
+  // MS Home Keys hub address for the "Back to MS Home Keys" button in the header.
+  // Leave empty to hide the button (set it when mshomekeys.com is live).
+  HUB_URL: '',
+
   // Footer and disclosure details. Confirm each before launch.
   AGENT_DISPLAY_NAME: 'Katina Bodden',
   AGENT_TITLE: 'REALTOR®',

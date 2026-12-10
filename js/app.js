@@ -35,6 +35,8 @@
   }
 
   function applyConfigText() {
+    var hub = document.getElementById('hub-link');
+    if (hub && cfg.HUB_URL) { hub.href = cfg.HUB_URL; hub.hidden = false; }
     document.querySelectorAll('[data-config]').forEach(function (el) {
       var v = cfg[el.getAttribute('data-config')];
       if (v) el.textContent = v;
