@@ -7,11 +7,11 @@ const out = path.join(root, 'email-previews');
 fs.mkdirSync(out, { recursive: true });
 
 const brand = {
-  agentName: 'Katina Bodden', agentTitle: 'Realtor', licensedName: 'Katina Bodden', licenseState: 'Mississippi',
+  agentName: 'Katina Bodden', agentTitle: 'REALTOR®', licensedName: 'Katina Bodden', licenseState: 'Mississippi',
   licenseNumber: 'S-58840', brokerage: 'Epique Realty', brokerageAddress: '520 Pass Rd Ste L, Gulfport, MS 39507',
-  brokeragePhone: '888.893.3537', agentPhone: '228.346.6781', agentEmail: 'realbodden@gmail.com', privacyUrl: 'https://katinanicholas.github.io/ready-to-buy/privacy.html'
+  brokeragePhone: '888.893.3537', agentPhone: '228.346.6781', agentEmail: 'realbodden@gmail.com', privacyUrl: 'https://katinanicholas.github.io/should-i-sell/privacy.html'
 };
-const sched = 'https://calendly.com/katinabodden/let-s-chat';
+const sched = 'https://calendly.com/katinabodden/seller-s-strategy-session';
 const unsub = 'https://script.google.com/macros/s/EXAMPLE/exec?action=unsubscribe&t=00000000-0000-0000-0000-000000000000';
 const samples = {
   ready: { q1: ['A'], q2: 'B', q3: 'A', q4: 'A', q5: 'A', q6: 'A', q7: 'B', q8: 'C', q9: 'D' },

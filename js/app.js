@@ -152,8 +152,8 @@
     art.classList.add('play');
   }
 
-  // Photos from Katina's Canva set (1.png is the intro photo). Seller photos go in img/ with these names.
-  var PHOTO_FILE = { q1: '2.png', q2: '3.png', q3: '4.png', q4: '5.png', q5: '6.png', q6: '7.png', q7: '8.png', q8: '9.png', q9: '10.png' };
+  // Photos from Katina's Canva set (1.jpg is the intro photo). Seller photos go in img/ with these names.
+  var PHOTO_FILE = { q1: '2.jpg', q2: '3.jpg', q3: '4.jpg', q4: '5.jpg', q5: '6.jpg', q6: '7.jpg', q7: '8.jpg', q8: '9.jpg', q9: '10.jpg' };
   function photoSrc(id) { return 'img/' + PHOTO_FILE[id]; }
   var preloaded = {};
   function preloadPhoto(i) {
@@ -297,6 +297,7 @@
       card.classList.remove('leave-next', 'leave-back');
       replay(card, dir === 'back' ? 'enter-back' : 'enter-next');
       focusEl($('question-title'));
+      if (window.Track) window.Track.start();
       announce('Question ' + (i + 1) + ' of ' + TOTAL);
     };
     if (already && !reduceMotion) {
@@ -325,6 +326,7 @@
 
   function advance() {
     clearTimeout(advanceTimer);
+    if (window.Track) window.Track.question(state.index + 1);
     if (state.index < TOTAL - 1) goToQuestion(state.index + 1);
     else goToGate();
   }
@@ -341,6 +343,7 @@
     state.report = A.buildReport(v.answers);
     if (!state.submissionId) state.submissionId = newId();
     show('gate', opts);
+    if (window.Track) window.Track.complete();
     setArt($('gate-art'), 'badge');
     replay($('view-gate').querySelector('.q-card'), 'enter-up');
     focusEl($('gate-title'));
@@ -554,6 +557,7 @@
     var nm = $('done-name'); if (nm) nm.textContent = state.lastName ? ', ' + state.lastName : '';
     renderCta($('done-cta-slot'), $('done-cta-support'));
     show('done', { replace: true });
+    if (window.Track) window.Track.lead();
     setArt($('done-art'), 'mail');
     focusEl($('done-title'));
   }

@@ -28,6 +28,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
+fbq('set', 'autoConfig', false, '1500414215291387');
 fbq('init', '1500414215291387');
 fbq('track', 'PageView');
 </script>
@@ -63,7 +64,8 @@ src="https://www.facebook.com/tr?id=1500414215291387&ev=PageView&noscript=1"
         </div>
       </div>
       <div class="wrap intro-body">
-        <p class="lede">Thinking about selling your home? Let us see where you stand.</p>
+        <p class="lede">You can love your home and still wonder if it fits your life now.</p>
+        <button type="button" id="start-btn" class="btn btn-primary" style="margin:0 0 1.75rem">Start the scorecard</button>
         <p>Every sale starts with a clear picture. Answer nine quick questions about where you are right now, and you will receive a personalized report that includes:</p>
         <ul class="intro-list">
           <li><strong>Your result,</strong> so you know where you stand: Ready to Explore Selling, Need More Information, or Staying Put May Make Sense Right Now.</li>
@@ -71,7 +73,6 @@ src="https://www.facebook.com/tr?id=1500414215291387&ev=PageView&noscript=1"
           <li><strong>Helpful guidance</strong> on the concern that matters most to you.</li>
         </ul>
         <p class="intro-facts">It takes about two minutes, and you will not be asked for a phone number or your address.</p>
-        <button type="button" id="start-btn" class="btn btn-primary">Start the scorecard</button>
         <p class="fine">Educational only. This is not an appraisal or a comparative market analysis, and it does not determine what your home will sell for.</p>
       </div>
     </section>
@@ -262,10 +263,7 @@ src="https://www.facebook.com/tr?id=1500414215291387&ev=PageView&noscript=1"
 
   <script src="js/config.js"></script>
   <script src="js/assessment.js"></script>
+  <script src="js/track.js"></script>
   <script src="js/app.js"></script>
-<script>
-  /* Lead tracking: tells Google Analytics and the Meta Pixel when someone finishes the questions and when they send their contact info */
-  (function(){if(!window.MutationObserver)return;function watch(id,ev,params,fb){var el=document.getElementById(id);if(!el)return;var sent=false;new MutationObserver(function(){if(!sent&&!el.hidden){sent=true;if(typeof gtag==='function'){gtag('event',ev,params);}if(typeof fbq==='function'){fb();}}}).observe(el,{attributes:true,attributeFilter:['hidden']});}watch('view-gate','quiz_complete',{quiz_name:'should_i_sell'},function(){fbq('trackCustom','QuizComplete',{quiz_name:'should_i_sell'});});watch('view-done','generate_lead',{form_name:'should_i_sell_scorecard'},function(){fbq('track','Lead',{content_name:'should_i_sell_scorecard'});});})();
-  </script>
   </body>
 </html>

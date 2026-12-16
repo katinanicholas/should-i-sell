@@ -593,7 +593,7 @@ legend { padding: 0; margin: 0 0 .5rem; width: 100%; }
 .intro-band {
   background:
     linear-gradient(180deg, rgba(26,71,68,.90) 0%, rgba(26,71,68,.80) 100%),
-    url('../img/1.png') center 35% / cover no-repeat,
+    url('../img/1.jpg') center 35% / cover no-repeat,
     var(--teal);
 }
 /* Phones: the photo runs edge to edge across the top, and the card overlaps it */
@@ -628,7 +628,7 @@ legend { padding: 0; margin: 0 0 .5rem; width: 100%; }
   .intro-band {
     background:
       linear-gradient(90deg, rgba(26,71,68,.97) 0%, rgba(26,71,68,.88) 45%, rgba(26,71,68,.30) 100%),
-      url('../img/1.png') center 35% / cover no-repeat,
+      url('../img/1.jpg') center 35% / cover no-repeat,
       var(--teal);
   }
   .q-photo { height: 15rem; }

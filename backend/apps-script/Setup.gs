@@ -12,7 +12,7 @@ function loadKnownProperties() {
   var props = PropertiesService.getScriptProperties();
   var known = {
     NOTIFY_EMAIL: 'realbodden@gmail.com',
-    SCHEDULING_URL: 'https://calendly.com/katinabodden/let-s-chat',
+    SCHEDULING_URL: 'https://calendly.com/katinabodden/seller-s-strategy-session',
     SENDER_NAME: 'Katina Bodden | Epique Realty',
     AGENT_DISPLAY_NAME: 'Katina Bodden',
     AGENT_LICENSED_NAME: 'Katina Bodden',
