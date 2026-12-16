@@ -233,7 +233,7 @@ var Assessment = (function () {
   var MARKET_LINE = { // Q6
     A: 'Continue to follow recent sales near you, since prices and timing change with the seasons.',
     B: 'Compare your general idea with what homes near you sold for and how quickly they sold.',
-    C: 'Begin with the homes that sold near you in the last six months. The Market Pulse shows those sales and what is changing in your area.'
+    C: 'Begin with the homes that sold near you in the last six months. Those sales show what buyers are paying and how quickly homes are selling.'
   };
 
   var PRIORITY_LINE = { // Q8

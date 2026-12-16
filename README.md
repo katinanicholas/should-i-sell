@@ -7,4 +7,4 @@ Rebuild that mirrors the Am I Ready to Buy? assessment (katinanicholas/ready-to-
 - Tests: `npm test`.
 - Photos: `img/1.jpg` (intro) and `img/2.jpg` to `img/10.jpg` (questions 1 to 9), from Katina's Canva set.
 
-Goes live together with the MS Home Keys Seller Door. Until then, the live scorecard on `main` stays as it is.
+Live on its own since December 15, 2026. No links to MS Home Keys (HUB_URL stays empty) until Katina opens the hub.

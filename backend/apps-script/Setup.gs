@@ -32,6 +32,12 @@ function loadKnownProperties() {
   console.log('Still add by hand: WEB_APP_URL, after you deploy.');
 }
 
+/** Go live: reports go to the seller instead of Katina. */
+function goLive() {
+  PropertiesService.getScriptProperties().setProperty('TEST_MODE', 'false');
+  checkConfiguration();
+}
+
 /** Creates the Leads sheet (if needed) and installs the hourly + daily triggers. Safe to run again. */
 function setup() {
   var props = PropertiesService.getScriptProperties();

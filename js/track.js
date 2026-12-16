@@ -20,6 +20,5 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     if (/calendly\.com/.test(a.href)) send('call', 'book_strategy_call', quiz, 'StrategyCallClick', quiz);
-    else if (/pulse\.mshomekeys\.com/.test(a.href)) send('pulse', 'market_pulse_click', quiz, 'MarketPulseClick', quiz);
   });
 })();
