@@ -86,6 +86,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
+fbq('set', 'autoConfig', false, '1500414215291387');
 fbq('init', '1500414215291387');
 fbq('track', 'PageView');
 </script>
@@ -146,7 +147,23 @@ const QUESTIONS = [
 ];
 
 const STRATEGY_URL = "https://calendly.com/katinabodden/seller-s-strategy-session";
-const PULSE_URL = "https://katina-market-pulse.pages.dev/woodglen";
+const PULSE_URL = "https://pulse.mshomekeys.com/woodglen";
+
+/* Tracking: each step is counted once per visit in Google Analytics and the Meta Pixel.
+   Names, emails, answers and results are never sent to either one. */
+const tracked = {};
+function track(once, gaName, gaParams, fbName, fbParams) {
+  if (tracked[once]) return;
+  tracked[once] = true;
+  try { if (typeof gtag === "function") gtag("event", gaName, gaParams); } catch (e) {}
+  try { if (fbName && typeof fbq === "function") fbq(fbName === "Lead" ? "track" : "trackCustom", fbName, fbParams); } catch (e) {}
+}
+function trackStep() {
+  const quiz = { quiz_name: "should_i_sell" };
+  if (stage === 1) track("start", "quiz_start", quiz, "QuizStart", quiz);
+  if (stage > 1 && stage <= QUESTIONS.length + 1) track("q" + (stage - 1), "quiz_question_" + (stage - 1), quiz);
+  if (stage === QUESTIONS.length + 1) track("complete", "quiz_complete", quiz, "QuizComplete", quiz);
+}
 
 let stage = 0; // 0 = intro, 1..7 = questions, 8 = contact, 9 = result
 let answers = {};
@@ -170,15 +187,15 @@ function renderIntro() {
   card.innerHTML = `
     <div class="kicker">Seven questions &bull; About two minutes</div>
     <h1>should I sell <em>my house?</em></h1>
-    <p class="sub">Answer each question honestly, because there is no score to chase. Your answers show where you stand today, so any conversation about listing starts with a clear picture.</p>
-    <ul class="points">
+    <p class="sub">You can love your home and still wonder if it fits your life now. Seven questions will show you where you stand.</p>
+    <div class="nav-row" style="justify-content:flex-start;margin:0 0 30px;">
+      <button class="btn btn-primary" onclick="goNext()">Start the scorecard \u2192</button>
+    </div>
+    <ul class="points" style="margin-bottom:0;">
       <li><b>Where you stand</b>You see whether you are ready, need more information or may be better off staying put for now.</li>
       <li><b>What comes next</b>Each result points you to one clear next step.</li>
       <li><b>Yours to keep</b>You can save a copy of your answers when you finish.</li>
     </ul>
-    <div class="nav-row" style="justify-content:flex-start;">
-      <button class="btn btn-primary" onclick="goNext()">Start the scorecard \u2192</button>
-    </div>
   `;
 }
 
@@ -243,11 +260,14 @@ async function submitContact() {
   const payload = { token: SHEET_TOKEN, name, email, result: r.label, score: `${total}/21` };
   QUESTIONS.forEach(q => { payload[q.kicker] = q.opts.find(o => o.v === answers[q.key])?.t || ""; });
 
+  let sent = false;
   try {
     // Apps Script web apps do not support CORS reads from the browser, so this is fire-and-forget.
     await fetch(SHEET_ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
+    sent = true;
   } catch (e) { console.error("Submission failed:", e); }
 
+  if (sent) track("lead", "generate_lead", { form_name: "should_i_sell_scorecard" }, "Lead", { content_name: "should_i_sell_scorecard" });
   stage++;
   render();
 }
@@ -273,10 +293,10 @@ function renderResult() {
     <p class="sub">${r.msg}</p>
     <div class="next">
       <p>Every home and every situation is different. A strategy call gives us time to look at your answers together and build a plan that fits you, so you have clarity before you commit to anything.</p>
-      <a class="cta-btn" href="${STRATEGY_URL}" target="_blank" rel="noopener">Schedule My Strategy Session \u2192</a>
+      <a class="cta-btn" onclick="track('call', 'book_strategy_call', { quiz_name: 'should_i_sell' }, 'StrategyCallClick', { quiz_name: 'should_i_sell' })" href="${STRATEGY_URL}" target="_blank" rel="noopener">Schedule My Strategy Session \u2192</a>
     </div>
     <div class="links">
-      <a href="${PULSE_URL}" target="_blank" rel="noopener">See a Market Pulse example</a>
+      <a onclick="track('pulse', 'market_pulse_click', { quiz_name: 'should_i_sell' }, 'MarketPulseClick', { quiz_name: 'should_i_sell' })" href="${PULSE_URL}" target="_blank" rel="noopener">See a Market Pulse example</a>
       <button onclick="downloadResults('${r.label}', ${total})">Save these results</button>
     </div>
   `;
@@ -302,14 +322,10 @@ async function downloadResults(label, total) {
   a.href = url; a.download = "should-i-sell-results.txt"; a.click();
 }
 
-function goNext() { stage++; render(); }
+function goNext() { stage++; render(); trackStep(); }
 function goBack() { if (stage > 0) { stage--; render(); } }
 
 render();
-</script>
-<script>
-/* Lead tracking: tells Google Analytics when someone finishes the scorecard and when they send their contact info */
-(function(){if(typeof gtag!=='function')return;var r=window.renderResult;if(typeof r==='function'){var done=false;window.renderResult=function(){if(!done){done=true;gtag('event','quiz_complete',{quiz_name:'should_i_sell'});}return r.apply(this,arguments);};}var f=window.fetch;if(f){window.fetch=function(u){try{if(String(u&&u.url||u).indexOf('script.google.com')>-1){gtag('event','generate_lead',{form_name:'should_i_sell_scorecard'});}}catch(e){}return f.apply(this,arguments);};}})();
 </script>
 </body>
 </html>
