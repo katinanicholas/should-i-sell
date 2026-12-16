@@ -226,8 +226,8 @@ var Assessment = (function () {
 
   var COSTS_ESTIMATE_LINE = { // Q4
     A: 'Your estimate is a strong starting point for these numbers.',
-    B: 'A ' + CMA + ' provides a price range for each of these.',
-    C: 'A ' + CMA + ' provides a price range for each of these.'
+    B: 'A ' + CMA + ' gives you a price range for your home, so you can weigh these costs against it.',
+    C: 'A ' + CMA + ' gives you a price range for your home, so you can weigh these costs against it.'
   };
 
   var MARKET_LINE = { // Q6
@@ -252,18 +252,18 @@ var Assessment = (function () {
 
   var CONCERN_GUIDANCE = { // Q8
     A: 'Your price comes from the recent sales most like your home, adjusted for size, age, condition and updates. What you walk away with is that price minus your mortgage payoff and selling costs. A ' + CMA + ' and a proceeds estimate answer both.',
-    B: 'Not every upgrade returns its cost when the home sells. The worksheet in the Seller Preparation Guide compares each project’s cost with the price difference in nearby sales, so you decide with numbers.',
+    B: 'Not every upgrade returns its cost when the home sells. Compare each project’s cost with the price difference in nearby sales, so you decide with numbers.',
     C: 'Selling and buying on the same timeline takes a plan for both closings, including where you live in between. A strategy call addresses that plan first.',
     D: 'How long a home takes to sell depends on its price, its condition and the season. A ' + CMA + ' shows how long the homes most like yours took to go under contract.',
     E: 'Selling follows clear stages: preparation, pricing, listing, offers, inspection and closing. Knowing each one ahead of time keeps every decision in your hands.'
   };
 
-  var HELP_GUIDANCE = { // Q9: points to the matching part of the MS Home Keys Seller Door
-    A: 'On the MS Home Keys Seller Door, request a comparative market analysis based on recent nearby sales.',
-    B: 'On the MS Home Keys Seller Door, enter your own numbers in the proceeds calculator and see your estimated proceeds after your payoff and selling costs.',
-    C: 'The Timing page on the MS Home Keys Seller Door walks through lining up your sale with your next move. A strategy call then puts both on one timeline.',
+  var HELP_GUIDANCE = { // Q9: points to the strategy call until the MS Home Keys Seller Door is public
+    A: 'A strategy call walks through the recent nearby sales most like your home, so you see what it could sell for today.',
+    B: 'Begin with a likely sale price, then subtract your mortgage payoff and your selling costs. A strategy call puts your own numbers into that estimate.',
+    C: 'A strategy call lines up your sale with your next move and puts both on one timeline.',
     D: 'A strategy call walks through how your home would be presented and marketed to buyers, step by step.',
-    E: 'Your seller plan by stage on the MS Home Keys Seller Door lays out each step in order. A strategy call then answers the questions specific to your home.'
+    E: 'A strategy call walks through each stage in order and answers the questions specific to your home.'
   };
 
   function buildSteps(pathwayId, a) {

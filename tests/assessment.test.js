@@ -89,7 +89,7 @@ test('report steps mirror the buyer report pattern for each result', () => {
 test('top concern and help guidance follow questions 8 and 9', () => {
   const r = A.buildReport(w({ q8: 'C', q9: 'B' }));
   assert.match(r.concern.guidance, /plan for both closings/);
-  assert.match(r.help.guidance, /proceeds calculator/);
+  assert.match(r.help.guidance, /subtract your mortgage payoff/);
 });
 
 test('report copy follows the writing rules: no contractions, no dashes, no "free", acronyms spelled out', () => {

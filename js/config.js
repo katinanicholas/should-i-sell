@@ -7,7 +7,7 @@
  */
 window.APP_CONFIG = {
   // Apps Script web app URL ending in /exec (see README, "Deploy the backend").
-  ENDPOINT_URL: '',
+  ENDPOINT_URL: 'https://script.google.com/macros/s/AKfycbzdlFRjwVxGWr9bx4_qggwiMkGNu9zEOs50tUUXtNvUyT7Z4MyLPa7Q0vO63DP2N_I/exec',
 
   // Katina's Seller Strategy Session page.
   // Also set as SCHEDULING_URL in the backend Script Properties (used in emails).
