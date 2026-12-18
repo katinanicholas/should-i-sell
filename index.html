@@ -2,14 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Should I Sell? Decision Scorecard | Katina Bodden, Epique Realty</title>
+  <title>What would you want your home to do for the two of you? | Should I Sell? Decision Scorecard | Katina Bodden, Epique Realty</title>
   <meta name="description" content="Nine questions. About two minutes. See where you stand on selling your home on the Mississippi Gulf Coast, and get personalized next steps.">
   <meta name="theme-color" content="#1A4744">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Christmas ad copy: same scorecard, first screen matches the "Christmas, when it is just the two of you" carousel */
+    .xmas-photo { display:block; width:100%; height:auto; aspect-ratio:1080/628; object-fit:cover; }
+    .intro-band.xmas { background: var(--teal); padding: 1.5rem 0 1.75rem; }
+    .xmas-eyebrow { margin:0 0 .5rem; color:#e2c48e; font-weight:600; letter-spacing:.18em; text-transform:uppercase; font-size:.8125rem; }
+    .intro-band.xmas .intro-title { font-size: clamp(2rem, 8.6vw, 3.5rem); line-height:1.08; }
+    .xmas-promise { margin:.9rem 0 0; font-size:1.0625rem; }
+    .intro-band.xmas .intro-sub { margin-top:1rem; }
+    @media (min-width:720px){ .xmas-hero { display:grid; grid-template-columns: 1fr 1fr; align-items:stretch; background:var(--teal);} .xmas-photo{height:100%;aspect-ratio:auto;} .intro-band.xmas{display:flex;align-items:center;padding:3rem 0;} }
+  </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z73D7DDWXG"></script>
 <script>
@@ -55,13 +66,16 @@ src="https://www.facebook.com/tr?id=1500414215291387&ev=PageView&noscript=1"
 
     <!-- Intro -->
     <section id="view-intro" class="view view-intro" aria-labelledby="intro-title">
-      <div class="intro-band">
-        <div class="intro-glow" aria-hidden="true"></div>
+      <div class="xmas-hero">
+      <img class="xmas-photo" src="img/xmas-hero.jpg" alt="" width="1080" height="628">
+      <div class="intro-band xmas">
         <div class="wrap">
-          <div id="intro-art" class="intro-art" aria-hidden="true"></div>
-          <h1 id="intro-title" class="intro-title">Should I Sell?</h1>
-          <p class="intro-sub">The Decision Scorecard</p>
+          <p class="xmas-eyebrow">The New Year</p>
+          <h1 id="intro-title" class="intro-title">What would you want your home to do for the two of you?</h1>
+          <p class="xmas-promise">Answer a few questions and see where you stand.</p>
+          <p class="intro-sub">Should I Sell? Decision Scorecard</p>
         </div>
+      </div>
       </div>
       <div class="wrap intro-body">
         <p class="lede">You can love your home and still wonder if it fits your life now.</p>
